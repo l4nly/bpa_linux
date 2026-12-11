@@ -18,9 +18,10 @@ Magnético** em distribuições Linux usando o
 -   [1. Baixar os arquivos](#1-baixar-os-arquivos)
     -   [1.1. Criar a pasta de
         downloads](#11-criar-a-pasta-de-downloads)
-    -   [1.2. Firebird](#12-firebird)
-    -   [1.3. BPA Magnético](#13-bpa-magnético)
-    -   [1.4. Tabelas do SIA](#14-tabelas-do-sia)
+    -   [1.2. Baixar o Firebird com
+        curl](#12-baixar-o-firebird-com-curl)
+    -   [1.3. Baixar o BPA Magnético](#13-baixar-o-bpa-magnético)
+    -   [1.4. Baixar as tabelas do SIA](#14-baixar-as-tabelas-do-sia)
 -   [2. Instalar o Flatpak](#2-instalar-o-flatpak)
 -   [3. Instalar o Bottles](#3-instalar-o-bottles)
 -   [4. Criar uma garrafa](#4-criar-uma-garrafa)
@@ -28,8 +29,7 @@ Magnético** em distribuições Linux usando o
 -   [6. Instalar o BPA Magnético](#6-instalar-o-bpa-magnético)
 -   [7. Executar as tabelas do SIA](#7-executar-as-tabelas-do-sia)
 -   [8. Executar o BPA Magnético](#8-executar-o-bpa-magnético)
--   [9. Solução de problemas](#9-solução-de-problemas)
--   [10. Checklist](#10-checklist)
+-   [9. Checklist](#9-checklist)
 
 ## 1. Baixar os arquivos
 
@@ -42,8 +42,9 @@ referência nesta versão do tutorial são:
   BPA Magnético    `BPAMAG0501.exe`
   Tabelas do SIA   `BDSIA202611a.exe`
 
-As versões acima correspondem às informações consultadas em
-**11/12/2026**. Verifique se continuam disponíveis antes de prosseguir.
+As versões do BPA e das tabelas acima correspondem às informações
+consultadas em **11/12/2026**. Verifique se continuam disponíveis antes
+de prosseguir.
 
 ### 1.1. Criar a pasta de downloads
 
@@ -54,21 +55,36 @@ mkdir -p ~/Downloads/BPA
 cd ~/Downloads/BPA
 ```
 
-### 1.2. Firebird
+### 1.2. Baixar o Firebird com curl
 
-Acesse a página oficial de versões do SIA/DATASUS e localize o
-instalador do Firebird:
+O `curl` permite baixar o instalador diretamente pelo Terminal.
 
--   [SIA/DATASUS --- página de
-    versões](https://sia.datasus.gov.br/versao/versao.php)
+Com a pasta de downloads criada, execute:
 
-Baixe o arquivo `Firebird-1.5.5.4926-3-Win32.exe` e salve-o em
-`~/Downloads/BPA`.
+``` bash
+curl --fail --show-error --location --ftp-pasv \
+  --output Firebird-1.5.5.4926-3-Win32.exe \
+  'ftp://arpoador.datasus.gov.br/siasus/download_diversos/Firebird-1.5.5.4926-3-Win32.exe'
+```
 
-O endereço FTP direto deve ser obtido na página oficial. Não utilize um
-endereço presumido ou desatualizado.
+**O que cada opção faz:**
 
-### 1.3. BPA Magnético
+-   `--fail`: considera respostas de erro como falha no download.
+-   `--show-error`: exibe a mensagem de erro caso ocorra algum problema.
+-   `--location`: acompanha redirecionamentos, se houver.
+-   `--ftp-pasv`: utiliza o modo passivo para a conexão FTP.
+-   `--output`: define o nome e o local do arquivo salvo.
+
+Ao executar o comando, aguarde o término do download. Em seguida,
+confira se o arquivo foi salvo:
+
+``` bash
+ls -lh Firebird-1.5.5.4926-3-Win32.exe
+```
+
+O arquivo deverá aparecer na pasta `~/Downloads/BPA`.
+
+### 1.3. Baixar o BPA Magnético
 
 Consulte a página oficial para identificar a versão disponível:
 
@@ -87,7 +103,7 @@ curl --fail --show-error --location --ftp-pasv \
   'ftp://arpoador.datasus.gov.br/siasus/BPA/BPAMAG0501.exe'
 ```
 
-### 1.4. Tabelas do SIA
+### 1.4. Baixar as tabelas do SIA
 
 Consulte a página do SIA/DATASUS e confirme a competência e a revisão
 das tabelas:
@@ -184,10 +200,9 @@ Com o Bottles aberto:
 
 1.  Abra a garrafa criada.
 2.  Clique em **Iniciar executável** (*Run Executable*).
-3.  Localize e selecione `Firebird-1.5.5.4926-3-Win32.exe` na pasta de
-    downloads.
-4.  Siga as etapas do instalador e mantenha as opções padrão, salvo
-    orientação diferente na documentação oficial.
+3.  Localize e selecione `Firebird-1.5.5.4926-3-Win32.exe` na pasta
+    `~/Downloads/BPA`.
+4.  Siga as etapas do instalador e mantenha as opções padrão.
 5.  Aguarde a conclusão.
 
 ## 6. Instalar o BPA Magnético
@@ -257,39 +272,7 @@ C:\Program Files (x86)\Datasus\BPA\bpamag.exe
 O caminho pode variar conforme as opções escolhidas durante a
 instalação.
 
-## 9. Solução de problemas
-
-### Janela de seleção de idioma em branco ou congelamento
-
-Foi observado um travamento nessa etapa durante uma tentativa de
-instalação. A causa não foi confirmada e, portanto, não há uma correção
-garantida.
-
-Se o problema ocorrer:
-
-1.  Evite pressionar `Enter` repetidamente enquanto a janela estiver em
-    branco ou congelada.
-2.  Encerre a execução e verifique se o instalador foi baixado
-    corretamente.
-3.  Como tentativa de diagnóstico, crie uma nova garrafa do tipo
-    **Aplicativo**.
-4.  Selecione o runner Soda (por exemplo, `soda-11.0-10`), caso esteja
-    disponível.
-5.  Execute o instalador a partir de uma pasta local, como
-    `~/Downloads`, em vez de executá-lo diretamente de uma janela de
-    seleção de arquivos do sistema.
-6.  Se o problema persistir, registre a versão do Bottles, o runner
-    utilizado e o log da execução.
-
-**Observação:** a tentativa com o runner Soda foi sugerida como
-diagnóstico, mas não foi confirmada como solução. Não há garantia de que
-resolva o travamento.
-
-Avisos visuais do GTK, isoladamente, não comprovam a causa do
-congelamento. Dê preferência à análise das mensagens de erro
-relacionadas à execução do instalador.
-
-## 10. Checklist
+## 9. Checklist
 
 Antes de considerar a instalação concluída, confira:
 
