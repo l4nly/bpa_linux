@@ -67,14 +67,6 @@ curl --fail --show-error --location --ftp-pasv \
   'ftp://arpoador.datasus.gov.br/siasus/download_diversos/Firebird-1.5.5.4926-3-Win32.exe'
 ```
 
-**O que cada opção faz:**
-
--   `--fail`: considera respostas de erro como falha no download.
--   `--show-error`: exibe a mensagem de erro caso ocorra algum problema.
--   `--location`: acompanha redirecionamentos, se houver.
--   `--ftp-pasv`: utiliza o modo passivo para a conexão FTP.
--   `--output`: define o nome e o local do arquivo salvo.
-
 Ao executar o comando, aguarde o término do download. Em seguida,
 confira se o arquivo foi salvo:
 
